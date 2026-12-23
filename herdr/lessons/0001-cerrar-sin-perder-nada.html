@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1. Cierra la terminal sin perder el agente</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<p class="meta">Lección 1 · Herdr 0.9.5</p>
+<h1>Cierra la terminal sin perder el agente</h1>
+<p class="lead">Al terminar, tendrás a Claude Code trabajando en Herdr, cerrarás la ventana y lo encontrarás donde debía estar.</p>
+<p>Hoy cada agente depende de la ventana en la que lo abriste. Para llevar varios a la vez, o dejarlos en otra máquina, primero hay que romper esa dependencia.</p>
+
+<h2>La idea: dos programas, no uno</h2>
+<p>Cuando escribes <code>herdr</code> intervienen dos piezas. El <strong>servidor</strong> corre en segundo plano y es dueño de tus terminales. El <strong>cliente</strong> es lo que ves: una ventana hacia ese servidor. <a class="src" href="https://herdr.dev/tui/docs/concepts/">[Concepts]</a></p>
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="El cliente, en tu ventana, se conecta al servidor en segundo plano, que contiene los panes con Claude y los tests" fill="none" stroke="currentColor" font-family="inherit" font-size="16">
+<rect x="10" y="55" width="190" height="100" rx="6" stroke-dasharray="6 5"/>
+<g fill="currentColor" stroke="none"><text x="105" y="100" text-anchor="middle">Cliente</text><text x="105" y="124" text-anchor="middle" font-size="14">tu ventana</text></g>
+<path d="M200 105H314M304 98l10 7-10 7M210 98l-10 7 10 7"/>
+<rect x="315" y="15" width="315" height="180" rx="6"/>
+<g fill="currentColor" stroke="none"><text x="472" y="45" text-anchor="middle">Servidor (segundo plano)</text></g>
+<rect x="335" y="70" width="130" height="100" rx="4"/><rect x="480" y="70" width="130" height="100" rx="4"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="400" y="116">pane</text><text x="400" y="138" font-size="14">claude</text><text x="545" y="116">pane</text><text x="545" y="138" font-size="14">tests</text></g>
+</svg>
+<figcaption>Lo discontinuo puede desaparecer. Lo continuo sigue ahí.</figcaption>
+</figure>
+<p>Cada terminal dentro del servidor se llama <strong>pane</strong>. Desconectar el cliente se llama <strong>detach</strong>, y puedes hacerlo de dos formas: con un atajo o cerrando la ventana. <a class="src" href="https://herdr.dev/tui/docs/quick-start/">[Quick start]</a></p>
+
+<h2>Una sola tecla especial</h2>
+<p>Los programas de tus panes ya usan casi todos los atajos. Por eso Herdr se reserva uno, el <strong>prefix</strong>: <kbd>ctrl+b</kbd>. Lo pulsas, <em>lo sueltas</em>, y la siguiente tecla es para Herdr. <a class="src" href="https://herdr.dev/tui/docs/keyboard/">[Keyboard]</a></p>
+<p>Hoy necesitas dos: <kbd>ctrl+b</kbd> y luego <kbd>v</kbd> divide a la derecha; <kbd>ctrl+b</kbd> y luego <kbd>q</kbd> hace detach.</p>
+
+<h2>Predice antes de probar</h2>
+<div data-quiz><script type="application/json">
+[{"q":"Un contador suma 1 cada segundo dentro de Herdr. Va por 20, cierras la ventana y vuelves medio minuto después. ¿Qué verás?","neutral":true,"options":["Un contador cerca de 20","Un contador cerca de 50","Un contador desde el 1"],"why":"Anotado. Compruébalo en los pasos 3 y 4."}]
+</script></div>
+
+<h2>Hazlo</h2>
+<p>Abre una <strong>ventana de terminal nueva</strong>, distinta de la que usas para hablar conmigo.</p>
+<ol class="steps">
+<li>Instala Herdr. El script descarga el binario oficial y lo deja en <code>~/.local/bin</code>. <a class="src" href="https://herdr.dev/tui/docs/install/">[Install]</a>
+<pre><code>curl -fsSL https://herdr.dev/install.sh | sh</code></pre></li>
+<li>Entra en un proyecto tuyo y arranca Herdr. La primera vez verás una breve bienvenida: síguela hasta llegar a una terminal.
+<pre><code>herdr</code></pre></li>
+<li>Pon en marcha el contador. Funciona igual en fish y en bash.
+<pre><code>bash -c 'n=0; while sleep 1; do echo $((n+=1)); done'</code></pre></li>
+<li>Cuando pase de 20, <strong>cierra la ventana entera</strong> con el ratón. Espera medio minuto, abre otra y escribe <code>herdr</code>. ¿Acertaste?</li>
+<li>Divide con <kbd>ctrl+b</kbd> <kbd>v</kbd>. En el pane nuevo arranca <code>claude</code> y pídele algo que tarde un poco y no cambie nada:
+<pre><code>Lee este proyecto y explícame su arquitectura. No modifiques archivos.</code></pre></li>
+<li>Mientras trabaja, haz detach con <kbd>ctrl+b</kbd> <kbd>q</kbd>. Vuelves a tu shell normal. Espera un poco y escribe <code>herdr</code>: Claude habrá avanzado sin ti.</li>
+<li>Para el contador: haz clic en su pane y pulsa <kbd>ctrl+c</kbd>.</li>
+</ol>
+<div class="note"><strong>Lo que sí mata los procesos.</strong> <code>herdr server stop</code> detiene el servidor. Al volver recuperas la disposición de los panes, pero no los procesos. Lo mismo ocurre si reinicias el equipo. <a class="src" href="https://herdr.dev/tui/docs/session-state/">[Session state]</a></div>
+
+<h2>Compruébalo de memoria</h2>
+<p>Responde sin volver arriba.</p>
+<div data-quiz><script type="application/json">
+[
+{"q":"Claude está trabajando en un pane y cierras la ventana. ¿Qué hace Claude?","options":["Queda pausado esperándote","Sigue trabajando igualmente","Termina cerrándose también"],"answer":1,"why":"La ventana solo contenía el cliente. Claude vive en el servidor."},
+{"q":"¿Quién es el dueño de los panes?","options":["El cliente","El terminal","El servidor"],"answer":2,"why":"El servidor posee los panes y sus procesos. El cliente solo los muestra."},
+{"q":"¿Cómo abres un tab nuevo, si su atajo es prefix+c?","options":["Ctrl+B, soltar, luego C","Ctrl+B, mantener, luego C","Ctrl+C, soltar, luego B"],"answer":0,"why":"El prefix se pulsa y se suelta. La tecla siguiente va a Herdr."},
+{"q":"Ejecutas herdr server stop y después herdr. ¿Qué recuperas?","options":["Vuelven los procesos, sin disposición","Vuelve la disposición, sin procesos","Vuelven disposición y también procesos"],"answer":1,"why":"Se guarda la forma de la sesión, pero los procesos originales han terminado."},
+{"q":"Quieres irte y que el agente siga toda la noche. ¿Qué pulsas?","options":["Primero prefix, luego X","Primero prefix, luego C","Primero prefix, luego Q"],"answer":2,"why":"Q hace detach. X cierra el pane y C abre un tab. El equipo tiene que seguir encendido y despierto."}
+]
+</script></div>
+
+<h2>Para seguir</h2>
+<p><strong>Lectura recomendada:</strong> <a href="https://herdr.dev/tui/docs/concepts/">Concepts</a>, la página oficial con todo el modelo de Herdr. Es corta y ya conoces la mitad.</p>
+<p><strong>Pregúntame.</strong> Soy tu profesor: si algo no ha salido como esperabas o no queda claro, vuelve a la terminal y dímelo. Cuéntame también qué predijiste y qué viste.</p>
+<footer>A mano: <a href="../reference/teclas.html">teclas y comandos</a> · <a href="../reference/glosario.html">glosario</a>. Próxima lección: varios agentes a la vez y cómo saber cuál te necesita.</footer>
+</main><script src="../assets/quiz.js"></script></body></html>

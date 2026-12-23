@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glosario de Herdr</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<p class="meta">Referencia · Herdr 0.9.5</p>
+<h1>Glosario de Herdr</h1>
+<h2>Quién ejecuta qué</h2>
+<dl>
+<dt>Servidor (server)</dt><dd>Proceso en segundo plano, dueño de los panes y de todo lo que corre en ellos.</dd>
+<dt>Cliente (client)</dt><dd>La interfaz que ves en tu terminal. Se conecta al servidor y puede irse sin afectarlo.</dd>
+<dt>Detach</dt><dd>Desconectar el cliente. El servidor y los agentes siguen.</dd>
+<dt>Attach</dt><dd>Volver a conectar un cliente: ejecutar <code>herdr</code> otra vez.</dd>
+<dt>Sesión (session)</dt><dd>Un servidor con su propio espacio de panes y estado. <code>herdr</code> usa la sesión por defecto.</dd>
+</dl>
+<h2>Cómo se organiza</h2>
+<dl>
+<dt>Workspace</dt><dd>Contenedor de un proyecto, tarea o investigación. Contiene tabs.</dd>
+<dt>Tab</dt><dd>Una disposición de panes dentro de un workspace.</dd>
+<dt>Pane</dt><dd>Una terminal real.</dd>
+<dt>Agente (agent)</dt><dd>Un proceso que Herdr reconoce dentro de un pane, como Claude Code.</dd>
+</dl>
+<h2>Estados de un agente</h2>
+<div class="table"><table><tr><th>Estado</th><th>Significado</th></tr>
+<tr><td><code>blocked</code></td><td>Necesita una respuesta, un permiso o una decisión.</td></tr>
+<tr><td><code>working</code></td><td>Está trabajando.</td></tr>
+<tr><td><code>done</code></td><td>Ha terminado y aún no lo has mirado.</td></tr>
+<tr><td><code>idle</code></td><td>Ha terminado o espera, y ya lo has visto.</td></tr>
+<tr><td><code>unknown</code></td><td>Herdr no puede clasificarlo con seguridad.</td></tr></table></div>
+<h2>Teclado</h2>
+<dl><dt>Prefix</dt><dd>La tecla que avisa a Herdr de que la siguiente pulsación es para él. Por defecto, <kbd>ctrl+b</kbd>.</dd></dl>
+<footer>Fuente: <a href="https://herdr.dev/tui/docs/concepts/">Concepts</a>. Ver también: <a href="teclas.html">teclas y comandos</a>, <a href="../lessons/0001-cerrar-sin-perder-nada.html">lección 1</a>.</footer>
+</main></body></html>
